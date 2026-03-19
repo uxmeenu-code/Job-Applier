@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Job Applier</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="popup-root">
+
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="header-logo">
+        <span class="logo-icon">🎯</span>
+        <div>
+          <div class="logo-title">AI Job Applier</div>
+          <div class="logo-sub">by JobHunter AI</div>
+        </div>
+      </div>
+      <button id="settings-btn" class="icon-btn" title="Settings" aria-label="Settings">⚙️</button>
+    </header>
+
+    <!-- Detection Status Card -->
+    <section class="status-card" id="status-card">
+      <div class="status-indicator">
+        <span class="status-dot" id="status-dot"></span>
+        <span class="status-label" id="status-label">Scanning page…</span>
+      </div>
+      <div class="status-meta" id="status-meta"></div>
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="actions" id="action-section">
+      <button class="btn btn-primary" id="autofill-btn" disabled>
+        <span class="btn-icon">⚡</span> Auto Fill
+      </button>
+      <button class="btn btn-secondary" id="preview-btn" disabled>
+        <span class="btn-icon">👁️</span> Preview Data
+      </button>
+      <button class="btn btn-danger" id="submit-btn" disabled>
+        <span class="btn-icon">📤</span> Submit Application
+      </button>
+      <button class="btn btn-ghost" id="next-btn" style="display:none;">
+        <span class="btn-icon">→</span> Next Step
+      </button>
+    </section>
+
+    <!-- Field Map Preview (hidden by default) -->
+    <section class="preview-panel" id="preview-panel" style="display:none;">
+      <div class="preview-header">
+        <span>Profile Data</span>
+        <button id="close-preview-btn" class="icon-btn">✕</button>
+      </div>
+      <div class="preview-content" id="preview-content">
+        <div class="loading-spinner">Loading profile…</div>
+      </div>
+    </section>
+
+    <!-- Result Summary (shown after autofill) -->
+    <section class="result-panel" id="result-panel" style="display:none;">
+      <div class="result-title">Autofill Result</div>
+      <div class="result-rows" id="result-rows"></div>
+    </section>
+
+    <!-- Settings Panel -->
+    <section class="settings-panel" id="settings-panel" style="display:none;">
+      <div class="settings-header">
+        <span>Settings</span>
+        <button id="close-settings-btn" class="icon-btn">✕</button>
+      </div>
+      <div class="settings-body">
+        <label class="setting-label">Backend URL</label>
+        <input class="setting-input" id="api-url-input" type="text" placeholder="http://localhost:3000" />
+
+        <label class="setting-label" style="margin-top:14px;">Your Name</label>
+        <input class="setting-input" id="profile-name-input" type="text" placeholder="Full name" />
+
+        <label class="setting-label">Email</label>
+        <input class="setting-input" id="profile-email-input" type="email" placeholder="you@example.com" />
+
+        <label class="setting-label">Phone</label>
+        <input class="setting-input" id="profile-phone-input" type="tel" placeholder="+1 555 000 0000" />
+
+        <label class="setting-label">LinkedIn URL</label>
+        <input class="setting-input" id="profile-linkedin-input" type="url" placeholder="https://linkedin.com/in/..." />
+
+        <button class="btn btn-primary" id="save-settings-btn" style="margin-top:16px;width:100%;">Save Settings</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <span id="footer-msg">No submission without your confirmation.</span>
+    </footer>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
